@@ -1,0 +1,365 @@
+<Window x:Class="ShortsStudyosu.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SHORTS STÜDYOSU" Width="1320" Height="860" MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Bg}" Icon="app.ico"
+        Loaded="OnLoaded" Closing="OnClosing">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sol menü -->
+        <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="16,20">
+                <StackPanel DockPanel.Dock="Top" Margin="6,0,0,24">
+                    <TextBlock Text="SHORTS" FontSize="22" FontWeight="Black" Foreground="{StaticResource Accent}"/>
+                    <TextBlock Text="STÜDYOSU" FontSize="22" FontWeight="Black" Margin="0,-6,0,0"/>
+                    <TextBlock Text="Yerel yapay zekâ ile Shorts üretimi" Style="{StaticResource Muted}" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <RadioButton x:Name="NavHome" Style="{StaticResource Nav}" Content="Ana Sayfa" IsChecked="True" Checked="Nav_Checked" Tag="Home"/>
+                    <RadioButton x:Name="NavWork" Style="{StaticResource Nav}" Content="İşlem" Checked="Nav_Checked" Tag="Work"/>
+                    <RadioButton x:Name="NavGallery" Style="{StaticResource Nav}" Content="Galeri" Checked="Nav_Checked" Tag="Gallery"/>
+                    <RadioButton x:Name="NavModels" Style="{StaticResource Nav}" Content="Modeller" Checked="Nav_Checked" Tag="Models"/>
+                    <RadioButton x:Name="NavSettings" Style="{StaticResource Nav}" Content="Ayarlar" Checked="Nav_Checked" Tag="Settings"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+                    <TextBlock x:Name="SideCpu" Style="{StaticResource Muted}" Text="CPU: —"/>
+                    <TextBlock x:Name="SideRam" Style="{StaticResource Muted}" Text="RAM: —"/>
+                    <TextBlock x:Name="SideGpu" Style="{StaticResource Muted}" Text="GPU: —"/>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,10,0,0" Text="Tüm işlemler bu bilgisayarda yapılır."/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- İçerik -->
+        <Grid Grid.Column="1" Margin="28,22,28,10">
+
+            <!-- ANA SAYFA -->
+            <ScrollViewer x:Name="PageHome" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H1}" Text="Uzun videonu Shorts'a dönüştür"/>
+                    <Border x:Name="DropZone" Style="{StaticResource Card}" AllowDrop="True" Drop="DropZone_Drop" DragOver="DropZone_DragOver"
+                            BorderBrush="{StaticResource Accent}" BorderThickness="2" Background="#FBFAFF" Padding="26">
+                        <StackPanel HorizontalAlignment="Center">
+                            
+                            <TextBlock Text="Videoları buraya sürükle-bırak" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,4"/>
+                            <TextBlock Style="{StaticResource Muted}" HorizontalAlignment="Center" Text="MP4, MKV, MOV, AVI, WEBM ve FFmpeg'in desteklediği diğer biçimler · birden fazla video ve klasör"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+                                <Button Style="{StaticResource Primary}" Content="Video seç" Click="PickFiles_Click"/>
+                                <Button Style="{StaticResource Btn}" Content="Klasör seç" Click="PickFolder_Click"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0">
+                                <TextBox x:Name="UrlBox" Width="420" ToolTip="YouTube bağlantısı"/>
+                                <Button Style="{StaticResource Btn}" Content="Bağlantıdan ekle" Margin="8,0,0,0" Click="AddUrl_Click"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,6,0,0"
+                                       Text="Bağlantıdan indirme internet gerektirir. Yalnızca kendine ait veya indirme izni olan içerikleri kullan."/>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <TextBlock Style="{StaticResource H2}" Text="İşlem kuyruğu"/>
+                                    <Button DockPanel.Dock="Right" HorizontalAlignment="Right" Style="{StaticResource Btn}" Padding="10,4" Content="Bekleyenleri temizle" Click="ClearQueue_Click"/>
+                                </DockPanel>
+                                <ListBox x:Name="QueueList" Height="190" BorderThickness="0">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Margin="2,4">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="380"/>
+                                                <TextBlock Text="{Binding Status}" Style="{StaticResource Muted}"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource H2}" Text="Genel istatistikler"/>
+                                <UniformGrid Columns="3" Margin="0,6,0,0">
+                                    <StackPanel><TextBlock x:Name="StatProjects" Text="0" FontSize="28" FontWeight="Bold"/><TextBlock Style="{StaticResource Muted}" Text="Proje"/></StackPanel>
+                                    <StackPanel><TextBlock x:Name="StatClips" Text="0" FontSize="28" FontWeight="Bold"/><TextBlock Style="{StaticResource Muted}" Text="Üretilen Shorts"/></StackPanel>
+                                    <StackPanel><TextBlock x:Name="StatQueue" Text="0" FontSize="28" FontWeight="Bold"/><TextBlock Style="{StaticResource Muted}" Text="Kuyrukta"/></StackPanel>
+                                </UniformGrid>
+                                <TextBlock x:Name="SysText" Style="{StaticResource Muted}" Margin="0,16,0,0" Text="Sistem bilgisi okunuyor…"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="Son projeler"/>
+                            <ListBox x:Name="ProjectList" Height="230" BorderThickness="0" MouseDoubleClick="ProjectList_DoubleClick">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="2,4">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                            <TextBlock Style="{StaticResource Muted}">
+                                                <Run Text="{Binding StatusText, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding Created, Mode=OneWay}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Button Style="{StaticResource Btn}" Content="Galeride aç" Click="OpenProject_Click"/>
+                                <Button Style="{StaticResource Btn}" Content="Kaldığı yerden devam / yeniden analiz" Click="ResumeProject_Click"/>
+                                <Button Style="{StaticResource Btn}" Content="Projeyi sil" Click="DeleteProject_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- İŞLEM -->
+            <Grid x:Name="PageWork" Visibility="Collapsed">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource H1}" Text="İşlem durumu"/>
+                <Border Grid.Row="1" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock x:Name="WorkName" FontSize="16" FontWeight="SemiBold" Text="Şu an çalışan işlem yok"/>
+                        <TextBlock x:Name="WorkStage" Style="{StaticResource Muted}" Margin="0,4,0,10" Text="—"/>
+                        <ProgressBar x:Name="WorkBar" Maximum="100" Height="16"/>
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <StackPanel><TextBlock Style="{StaticResource Muted}" Text="Genel ilerleme"/><TextBlock x:Name="WorkPct" FontSize="20" FontWeight="Bold" Text="%0"/></StackPanel>
+                            <StackPanel Grid.Column="1"><TextBlock Style="{StaticResource Muted}" Text="Tahmini kalan süre"/><TextBlock x:Name="WorkEta" FontSize="20" FontWeight="Bold" Text="—"/></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource Muted}" Text="İşlenen video süresi"/><TextBlock x:Name="WorkProcessed" FontSize="20" FontWeight="Bold" Text="—"/></StackPanel>
+                            <StackPanel Grid.Column="3"><TextBlock Style="{StaticResource Muted}" Text="Üretilen klip"/><TextBlock x:Name="WorkClips" FontSize="20" FontWeight="Bold" Text="0"/></StackPanel>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                            <Button x:Name="BtnPause" Style="{StaticResource Btn}" Content="Duraklat" Click="Pause_Click" IsEnabled="False"/>
+                            <Button x:Name="BtnResume" Style="{StaticResource Btn}" Content="Devam ettir" Click="Resume_Click" IsEnabled="False"/>
+                            <Button x:Name="BtnCancel" Style="{StaticResource Btn}" Content="Güvenli iptal" Click="Cancel_Click" IsEnabled="False"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Row="2" Style="{StaticResource Card}">
+                    <UniformGrid Columns="4">
+                        <StackPanel><TextBlock Style="{StaticResource Muted}" Text="CPU"/><TextBlock x:Name="ResCpu" FontSize="18" FontWeight="SemiBold" Text="—"/></StackPanel>
+                        <StackPanel><TextBlock Style="{StaticResource Muted}" Text="RAM"/><TextBlock x:Name="ResRam" FontSize="18" FontWeight="SemiBold" Text="—"/></StackPanel>
+                        <StackPanel><TextBlock Style="{StaticResource Muted}" Text="GPU"/><TextBlock x:Name="ResGpu" FontSize="18" FontWeight="SemiBold" Text="—"/></StackPanel>
+                        <StackPanel><TextBlock Style="{StaticResource Muted}" Text="VRAM"/><TextBlock x:Name="ResVram" FontSize="18" FontWeight="SemiBold" Text="—"/></StackPanel>
+                    </UniformGrid>
+                </Border>
+                <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Style="{StaticResource H2}" Text="Ayrıntılar"/>
+                        <ListBox x:Name="LogList" BorderThickness="0" FontFamily="Consolas" FontSize="12"/>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <!-- GALERİ -->
+            <Grid x:Name="PageGallery" Visibility="Collapsed">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <DockPanel Margin="0,0,0,12">
+                    <TextBlock Style="{StaticResource H1}" Text="Galeri" Margin="0,0,20,0"/>
+                    <ComboBox x:Name="GalleryProject" Width="360" SelectionChanged="GalleryProject_Changed" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="GalleryNote" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                </DockPanel>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="380"/><ColumnDefinition Width="16"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource Card}" Padding="8" Margin="0">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Muted}" Margin="8,4,8,6" Text="Kalite puanına göre sıralı · Ctrl ile çoklu seçim"/>
+                            <ListBox x:Name="ClipList" BorderThickness="0" SelectionMode="Extended" SelectionChanged="ClipList_Changed">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="2,5">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border CornerRadius="8" Width="56" Height="100" ClipToBounds="True" Background="#222">
+                                                <Image Source="{Binding CoverImage}" Stretch="UniformToFill"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="6,0,0,0">
+                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="270"/>
+                                                <TextBlock Text="{Binding Info}" Style="{StaticResource Muted}"/>
+                                                <Border Background="{StaticResource AccentSoft}" CornerRadius="6" Padding="6,1" HorizontalAlignment="Left" Margin="0,4,0,0">
+                                                    <TextBlock Text="{Binding ScoreText}" Foreground="{StaticResource Accent}" FontWeight="Bold" FontSize="12"/>
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Dikey oynatıcı -->
+                    <StackPanel Grid.Column="2">
+                        <Border Width="338" Height="600" Background="Black" CornerRadius="16" ClipToBounds="True">
+                            <Grid>
+                                <MediaElement x:Name="Player" LoadedBehavior="Manual" UnloadedBehavior="Stop" Stretch="Uniform" MediaEnded="Player_Ended"/>
+                                <TextBlock x:Name="PlayerHint" Text="Bir klip seç" Foreground="#888" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                            <Button Style="{StaticResource Btn}" Content="Oynat" Click="Play_Click"/>
+                            <Button Style="{StaticResource Btn}" Content="Durdur" Click="Stop_Click"/>
+                            <Button Style="{StaticResource Btn}" Content="Tam ekran" Click="Full_Click"/>
+                            <Button Style="{StaticResource Btn}" Content="Karşılaştır" Click="Compare_Click" Margin="0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Ayrıntılar ve dışa aktarma -->
+                    <ScrollViewer Grid.Column="4" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock x:Name="DTitle" FontSize="17" FontWeight="Bold" TextWrapping="Wrap" Text="—"/>
+                                    <TextBlock x:Name="DScore" Style="{StaticResource Muted}" Margin="0,4,0,8"
+                                               Text="Puan, tahmini kalite ve etkileşim potansiyelidir; viral olma garantisi değildir."/>
+                                    <TextBlock Style="{StaticResource H2}" Text="Puan dağılımı" Margin="0,4,0,4"/>
+                                    <TextBlock x:Name="DBreak" Style="{StaticResource Muted}"/>
+                                    <TextBlock x:Name="DIssues" Style="{StaticResource Muted}" Foreground="#B7791F" Margin="0,4,0,0"/>
+                                    <TextBlock Style="{StaticResource H2}" Text="Alternatif başlıklar" Margin="0,12,0,4"/>
+                                    <TextBlock x:Name="DAlts" Style="{StaticResource Muted}"/>
+                                    <TextBlock Style="{StaticResource H2}" Text="Açıklama ve hashtag" Margin="0,12,0,4"/>
+                                    <TextBox x:Name="DDesc" Height="90" TextWrapping="Wrap" IsReadOnly="True" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"/>
+                                    <Button Style="{StaticResource Btn}" Content="Metni kopyala" HorizontalAlignment="Left" Margin="0,8,0,0" Click="CopyText_Click"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource H2}" Text="Altyazı stilini değiştir"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ComboBox x:Name="StylePick" Width="230" DisplayMemberPath="Name"/>
+                                        <Button Style="{StaticResource Btn}" Content="Uygula (yeniden üret)" Margin="8,2,0,8" Click="ApplyStyle_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource H2}" Text="Dışa aktar"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <CheckBox x:Name="ExpYt" Content="YouTube Shorts" IsChecked="True" Margin="0,0,16,0"/>
+                                        <CheckBox x:Name="ExpTt" Content="TikTok" IsChecked="True" Margin="0,0,16,0"/>
+                                        <CheckBox x:Name="ExpIg" Content="Instagram Reels" IsChecked="True"/>
+                                    </StackPanel>
+                                    <WrapPanel>
+                                        <Button Style="{StaticResource Primary}" Content="Seçilenleri dışa aktar" Click="ExportSel_Click" Margin="0,0,8,8"/>
+                                        <Button Style="{StaticResource Btn}" Content="Tümünü dışa aktar" Click="ExportAll_Click" Margin="0,0,8,8"/>
+                                        <Button Style="{StaticResource Btn}" Content="Çıktı klasörü" Click="OpenOut_Click" Margin="0,0,8,8"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+
+            <!-- MODELLER -->
+            <ScrollViewer x:Name="PageModels" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H1}" Text="Modeller ve ilk kurulum"/>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="Bu bilgisayar"/>
+                            <TextBlock x:Name="ModelSys" Style="{StaticResource Muted}" Text="Okunuyor…"/>
+                            <TextBlock Style="{StaticResource Muted}" Margin="0,10,0,0"
+                                       Text="Modeller yalnızca ilk kurulumda internetten (Hugging Face) indirilir. İndirildikten sonra analiz ve üretim tamamen çevrimdışı çalışır. Yarıda kalan indirme kaldığı yerden devam eder."/>
+                        </StackPanel>
+                    </Border>
+                    <ItemsControl x:Name="ModelList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock FontSize="15" FontWeight="SemiBold">
+                                                <Run Text="{Binding Title, Mode=OneWay}"/><Run Text="   "/><Run Text="{Binding SizeText, Mode=OneWay}" Foreground="#6B7085" FontWeight="Normal"/>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding Desc}" Style="{StaticResource Muted}" Margin="0,3,0,6"/>
+                                            <TextBlock Text="{Binding StateText}" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
+                                            <ProgressBar Value="{Binding Progress}" Maximum="100" Margin="0,6,40,0" Height="6"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Style="{StaticResource Primary}" Content="İndir" Tag="{Binding Id}" Click="ModelDownload_Click"/>
+                                            <Button Style="{StaticResource Btn}" Content="Sil" Tag="{Binding Id}" Click="ModelDelete_Click"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- AYARLAR -->
+            <ScrollViewer x:Name="PageSettings" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+                    <TextBlock Style="{StaticResource H1}" Text="Ayarlar"/>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="Yapay zekâ"/>
+                            <TextBlock Style="{StaticResource Muted}" Text="Konuşma tanıma modeli"/>
+                            <ComboBox x:Name="SWhisper" HorizontalAlignment="Left"/>
+                            <TextBlock Style="{StaticResource Muted}" Text="Konuşma dili"/>
+                            <ComboBox x:Name="SLang" HorizontalAlignment="Left"/>
+                            <TextBlock Style="{StaticResource Muted}" Text="İşlem cihazı"/>
+                            <ComboBox x:Name="SDevice" HorizontalAlignment="Left"/>
+                            <TextBlock Style="{StaticResource Muted}" Text="Metin zekâsı (klip değerlendirme + başlık yazımı)"/>
+                            <ComboBox x:Name="SLlm" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="Klip seçimi"/>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Margin="0,0,20,0"><TextBlock Style="{StaticResource Muted}" Text="En kısa (sn)"/><TextBox x:Name="SMin" Width="90"/></StackPanel>
+                                <StackPanel Margin="0,0,20,0"><TextBlock Style="{StaticResource Muted}" Text="En uzun (sn)"/><TextBox x:Name="SMax" Width="90"/></StackPanel>
+                                <StackPanel Margin="0,0,20,0"><TextBlock Style="{StaticResource Muted}" Text="En düşük kalite puanı"/><TextBox x:Name="SScore" Width="90"/></StackPanel>
+                                <StackPanel><TextBlock Style="{StaticResource Muted}" Text="En fazla klip (boş = otomatik)"/><TextBox x:Name="SMaxClips" Width="90"/></StackPanel>
+                            </StackPanel>
+                            <CheckBox x:Name="SAtLeast" Content="Hiç güçlü bölüm yoksa eşiğe yakın en iyi 1 klibi yine de üret" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="Kurgu"/>
+                            <TextBlock Style="{StaticResource Muted}" Text="Altyazı stili"/>
+                            <ComboBox x:Name="SStyle" HorizontalAlignment="Left" DisplayMemberPath="Name"/>
+                            <CheckBox x:Name="SSubs" Content="Kelime vurgulu altyazı"/>
+                            <CheckBox x:Name="SEmoji" Content="Uygun yerlerde emoji"/>
+                            <CheckBox x:Name="STitle" Content="İlk saniyelerde başlık bandı"/>
+                            <CheckBox x:Name="SHook" Content="Hook: en dikkat çekici cümleyi başa taşı (anlam korunur)"/>
+                            <CheckBox x:Name="STrim" Content="Gereksiz uzun sessizlikleri kırp (doğal duraklamalar korunur)"/>
+                            <CheckBox x:Name="SEffects" Content="Görsel efektler (yakınlaştırma geçişleri, hafif hareket)"/>
+                            <CheckBox x:Name="SAudio" Content="Ses iyileştirme (gürültü, netlik, loudness)"/>
+                            <CheckBox x:Name="SHiRes" Content="Kaynak 4K ise 1440×2560 üret"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="B-roll (isteğe bağlı, internet gerekir)"/>
+                            <CheckBox x:Name="SBroll" Content="Konuya uygun ücretsiz stok görüntü ekle (Pexels)"/>
+                            <TextBlock Style="{StaticResource Muted}" Text="Pexels API anahtarı (ücretsiz: pexels.com/api)"/>
+                            <TextBox x:Name="SPexels" Width="420" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="Çıktı klasörü"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox x:Name="SOut" Width="520"/>
+                                <Button Style="{StaticResource Btn}" Content="Gözat" Margin="8,0,0,0" Click="BrowseOut_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <Button Style="{StaticResource Primary}" Content="Kaydet" Click="SaveSettings_Click"/>
+                        <Button Style="{StaticResource Btn}" Content="Kayıt dosyalarını aç" Click="OpenLogs_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

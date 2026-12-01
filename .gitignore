@@ -1,0 +1,43 @@
+# Derleme çıktıları
+bin/
+obj/
+publish/
+*.user
+*.suo
+.vs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Çalışma zamanı ve büyük ikililer (Releases'ta dağıtılır, repoda tutulmaz)
+runtime/
+*.exe
+*.dll
+*.zip
+
+# Modeller ve kullanıcı verileri
+models/
+*.bin
+*.onnx
+*.mp4
+*.wav
+projects/
+logs/
+SHORTS_STUDYOSU_OUTPUT/
+
+# Kapalı kaynak motor modülleri
+src/engine/ss/asr.py
+src/engine/ss/vision.py
+src/engine/ss/brain.py
+src/engine/ss/framing.py
+src/engine/ss/captions.py
+src/engine/ss/render.py
+src/engine/ss/llm.py
+src/engine/ss/meta.py
+src/engine/ss/thumb.py
+src/engine/ss/broll.py
+src/engine/ss/pipeline.py
+src/engine/ss/textproc.py
